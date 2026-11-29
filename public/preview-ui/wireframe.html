@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe Sistem Gudang Manufaktur (AutoInventory)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; color: #1e293b; }
+        .wf-mono { font-family: 'JetBrains Mono', monospace; }
+        .wf-box { border: 2px solid #334155; background: #ffffff; }
+        .wf-dashed { border: 2px dashed #64748b; background: #f8fafc; }
+        .wf-placeholder {
+            background-image: linear-gradient(135deg, #e2e8f0 25%, transparent 25%, transparent 50%, #e2e8f0 50%, #e2e8f0 75%, transparent 75%, transparent);
+            background-size: 20px 20px;
+            border: 2px solid #475569;
+        }
+        [x-cloak] { display: none !important; }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff; }
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8" x-data="{ tab: (window.location.hash.replace('#', '') || 'all'), isShot: window.location.hash !== '' }">
+
+    <!-- Toolbar Navigasi Wireframe (Tidak ikut tercetak saat Print) -->
+    <div x-show="!isShot" class="no-print mx-auto mb-8 max-w-6xl rounded-xl border-2 border-slate-800 bg-white p-4 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <h1 class="text-lg font-bold text-slate-900">Rancangan Wireframe Antarmuka (Low-Fidelity UI Design)</h1>
+                <p class="text-xs text-slate-500">Pilih salah satu halaman untuk di-screenshot ke laporan, atau tampilkan semua sekaligus.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+                <button @click="tab = 'all'" :class="tab === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="rounded-lg px-3 py-1.5">Tampilkan Semua (5)</button>
+                <button @click="tab = 'login'" :class="tab === 'login' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="rounded-lg px-3 py-1.5">1. Login</button>
+                <button @click="tab = 'dashboard'" :class="tab === 'dashboard' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="rounded-lg px-3 py-1.5">2. Dashboard</button>
+                <button @click="tab = 'inbound'" :class="tab === 'inbound' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="rounded-lg px-3 py-1.5">3. Penerimaan (Inbound)</button>
+                <button @click="tab = 'putaway'" :class="tab === 'putaway' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="rounded-lg px-3 py-1.5">4. Alokasi Rak (Putaway)</button>
+                <button @click="tab = 'outbound'" :class="tab === 'outbound' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="rounded-lg px-3 py-1.5">5. Pengeluaran (Picking)</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="mx-auto max-w-6xl space-y-12">
+
+        <!-- ========================================================= -->
+        <!-- WIREFRAME 1: HALAMAN LOGIN                                -->
+        <!-- ========================================================= -->
+        <section x-show="tab === 'all' || tab === 'login'" class="space-y-2">
+            <div class="wf-mono text-xs font-bold uppercase tracking-wider text-slate-600">Gambar Wireframe 1 — Halaman Login Multi-Role (Staff Warehouse, Supervisor, Administrator)</div>
+            <div class="wf-box overflow-hidden rounded-lg shadow-sm">
+                <!-- Browser Topbar -->
+                <div class="flex items-center gap-2 border-b-2 border-slate-700 bg-slate-200 px-4 py-2 text-xs">
+                    <span class="h-3 w-3 rounded-full border border-slate-600 bg-white"></span>
+                    <span class="h-3 w-3 rounded-full border border-slate-600 bg-white"></span>
+                    <span class="h-3 w-3 rounded-full border border-slate-600 bg-white"></span>
+                    <div class="wf-mono ml-2 flex-1 rounded border border-slate-500 bg-white px-3 py-0.5 text-[11px]">http://localhost:8000/login</div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <!-- Panel Kiri: Informasi Brand & Role -->
+                    <div class="flex flex-col justify-between border-b-2 border-slate-700 bg-slate-100 p-8 md:border-b-0 md:border-r-2">
+                        <div class="flex items-center gap-3">
+                            <div class="wf-placeholder flex h-12 w-12 items-center justify-center font-bold text-xs">[LOGO]</div>
+                            <div>
+                                <div class="font-bold text-base">AUTOINVENTORY</div>
+                                <div class="text-xs text-slate-500">Sistem Manajemen Gudang Manufaktur</div>
+                            </div>
+                        </div>
+
+                        <div class="my-8 space-y-3">
+                            <div class="text-lg font-bold">[ Judul Banner Sistem Inventaris Gudang ]</div>
+                            <div class="wf-dashed p-3 text-xs">
+                                <strong>[Badge: Administrator]</strong> — Keterangan hak akses kelola pengguna &amp; master data
+                            </div>
+                            <div class="wf-dashed p-3 text-xs">
+                                <strong>[Badge: Supervisor]</strong> — Keterangan hak akses otorisasi PO &amp; investigasi selisih stok
+                            </div>
+                            <div class="wf-dashed p-3 text-xs">
+                                <strong>[Badge: Staff Gudang]</strong> — Keterangan hak akses Inbound, Putaway Rak &amp; Outbound Picking
+                            </div>
+                        </div>
+
+                        <div class="wf-mono text-[11px] text-slate-500">[ Footer Informasi Versi Sistem ]</div>
+                    </div>
+
+                    <!-- Panel Kanan: Form Input Login -->
+                    <div class="flex items-center justify-center bg-white p-8">
+                        <div class="w-full max-w-sm space-y-4">
+                            <div>
+                                <div class="text-lg font-bold">Masuk ke Panel Sistem</div>
+                                <div class="text-xs text-slate-500">Masukkan akun pengguna terdaftar</div>
+                            </div>
+
+                            <div class="wf-box space-y-4 p-5">
+                                <div>
+                                    <label class="block text-xs font-bold">Label: Email Pengguna</label>
+                                    <div class="wf-dashed wf-mono mt-1 px-3 py-2 text-xs text-slate-500">[ Input Text: user@domain.com ]</div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold">Label: Password</label>
+                                    <div class="wf-dashed wf-mono mt-1 px-3 py-2 text-xs text-slate-500">[ Input Password: •••••••• ]</div>
+                                </div>
+                                <div class="flex items-center gap-2 text-xs">
+                                    <span class="inline-block h-3.5 w-3.5 border border-slate-700"></span> Checkbox: Ingat Saya
+                                </div>
+                                <div class="border-2 border-slate-900 bg-slate-800 py-2.5 text-center text-xs font-bold text-white">
+                                    [ TOMBOL SUBMIT: MASUK KE DASHBOARD ]
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- WIREFRAME 2: HALAMAN DASHBOARD UTAMA                      -->
+        <!-- ========================================================= -->
+        <section x-show="tab === 'all' || tab === 'dashboard'" class="space-y-2">
+            <div class="wf-mono text-xs font-bold uppercase tracking-wider text-slate-600">Gambar Wireframe 2 — Halaman Dashboard Pemantauan Stok Real-Time</div>
+            <div class="wf-box overflow-hidden rounded-lg shadow-sm">
+                <div class="flex items-center gap-2 border-b-2 border-slate-700 bg-slate-200 px-4 py-2 text-xs">
+                    <span class="h-3 w-3 rounded-full border border-slate-600 bg-white"></span>
+                    <span class="h-3 w-3 rounded-full border border-slate-600 bg-white"></span>
+                    <span class="h-3 w-3 rounded-full border border-slate-600 bg-white"></span>
+                    <div class="wf-mono ml-2 flex-1 rounded border border-slate-500 bg-white px-3 py-0.5 text-[11px]">http://localhost:8000/</div>
+                </div>
+
+                <div class="grid grid-cols-12">
+                    <!-- Sidebar Navigasi -->
+                    <div class="col-span-3 border-r-2 border-slate-700 bg-slate-100 p-4 text-xs space-y-4">
+                        <div class="wf-box p-2.5 font-bold text-center">[ LOGO &amp; NAMA APLIKASI ]</div>
+                        <div class="space-y-1">
+                            <div class="wf-mono text-[10px] font-bold uppercase text-slate-500">Utama</div>
+                            <div class="border-2 border-slate-900 bg-slate-800 px-3 py-1.5 font-bold text-white">&gt; Dashboard (Aktif)</div>
+                            <div class="wf-box px-3 py-1.5 flex justify-between"><span>Notifikasi</span><span class="wf-mono">[8]</span></div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="wf-mono text-[10px] font-bold uppercase text-slate-500">Operasional Gudang</div>
+                            <div class="wf-box px-3 py-1.5">Penerimaan Produksi</div>
+                            <div class="wf-box px-3 py-1.5">Alokasi Lokasi Rak</div>
+                            <div class="wf-box px-3 py-1.5">Pengeluaran / Picking</div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="wf-mono text-[10px] font-bold uppercase text-slate-500">Inventaris &amp; Pengadaan</div>
+                            <div class="wf-box px-3 py-1.5">Produk &amp; Stok</div>
+                            <div class="wf-box px-3 py-1.5">Mutasi Stok</div>
+                            <div class="wf-box px-3 py-1.5">Purchase Order</div>
+                            <div class="wf-box px-3 py-1.5">Laporan &amp; Export</div>
+                        </div>
+                    </div>
+
+                    <!-- Area Konten Utama -->
+                    <div class="col-span-9 bg-white p-5 space-y-4">
+                        <!-- Topbar -->
+                        <div class="wf-box flex items-center justify-between px-4 py-2.5 text-xs">
+                            <div class="font-bold">Breadcrumb: Home / Dashboard</div>
+                            <div class="flex items-center gap-3">
+                                <span class="wf-dashed px-2 py-1">[ Ikon Lonceng Notifikasi ]</span>
+                                <span class="wf-box px-3 py-1 font-semibold">[ Profil User &amp; Role ▼ ]</span>
+                            </div>
+                        </div>
+
+                        <!-- 3 Pintasan Operasional Gudang -->
+                        <div class="grid grid-cols-3 gap-3 text-xs">
+                            <div class="wf-dashed p-3">
+                                <div class="font-bold">[Pintasan 1: Penerimaan Produksi]</div>
+                                <div class="text-[11px] text-slate-500">Batch menunggu di Staging Area</div>
+                            </div>
+                            <div class="wf-dashed p-3">
+                                <div class="font-bold">[Pintasan 2: Alokasi Lokasi Rak]</div>
+                                <div class="text-[11px] text-slate-500">Antrean Putaway &amp; kapasitas rak</div>
+                            </div>
+                            <div class="wf-dashed p-3">
+                                <div class="font-bold">[Pintasan 3: Pengeluaran / Picking]</div>
+                                <div class="text-[11px] text-slate-500">Tugas Picking List Surat Jalan/DO</div>
+                            </div>
+                        </div>
+
+                        <!-- 4 KPI Cards -->
+                        <div class="grid grid-cols-4 gap-3 text-xs">
+                            <div class="wf-box p-3">
+                                <div class="text-[10px] uppercase text-slate-500">Total SKU</div>
+                                <div class="wf-mono mt-1 text-xl font-bold">[ 41 SKU ]</div>
+                                <div class="text-[10px] text-slate-500">Total unit &amp; nilai stok</div>
+                            </div>
+                            <div class="wf-box p-3">
+                                <div class="text-[10px] uppercase text-slate-500">Stok Kritis</div>
+                                <div class="wf-mono mt-1 text-xl font-bold">[ 8 SKU ]</div>
+                                <div class="text-[10px] text-slate-500">&le; Safety Stock</div>
+                            </div>
+                            <div class="wf-box p-3">
+                                <div class="text-[10px] uppercase text-slate-500">Draf PO Menunggu</div>
+                                <div class="wf-mono mt-1 text-xl font-bold">[ 5 PO ]</div>
+                                <div class="text-[10px] text-slate-500">Menunggu Approve Supervisor</div>
+                            </div>
+                            <div class="wf-box p-3">
+                                <div class="text-[10px] uppercase text-slate-500">Rata-rata Burn Rate</div>
+                                <div class="wf-mono mt-1 text-xl font-bold">[ 4.38 /hr ]</div>
+                                <div class="text-[10px] text-slate-500">Kecepatan keluar harian</div>
+                            </div>
+                        </div>
+
+                        <!-- 2 Grafik Analitik -->
+                        <div class="grid grid-cols-2 gap-4 text-xs">
+                            <div class="wf-box p-3">
+                                <div class="font-bold mb-2">Grafik 1: Tren Barang Masuk (IN) vs Keluar (OUT)</div>
+                                <div class="wf-placeholder flex h-36 items-center justify-center font-mono text-xs font-bold">[ LINE CHART 14 HARI ]</div>
+                            </div>
+                            <div class="wf-box p-3">
+                                <div class="font-bold mb-2">Grafik 2: Perbandingan Stok Fisik vs Safety Stock</div>
+                                <div class="wf-placeholder flex h-36 items-center justify-center font-mono text-xs font-bold">[ BAR CHART STOK KRITIS ]</div>
+                            </div>
+                        </div>
+
+                        <!-- Tabel Stok Kritis + Panel Draf PO -->
+                        <div class="grid grid-cols-3 gap-4 text-xs">
+                            <div class="col-span-2 wf-box p-3">
+                                <div class="font-bold mb-2">Tabel Produk Perlu Perhatian (Stok Kritis)</div>
+                                <table class="w-full border border-slate-600 text-[11px]">
+                                    <thead class="bg-slate-200">
+                                        <tr>
+                                            <th class="border border-slate-600 p-1.5 text-left">SKU &amp; Nama Barang</th>
+                                            <th class="border border-slate-600 p-1.5">Stok / Safety</th>
+                                            <th class="border border-slate-600 p-1.5">DIR</th>
+                                            <th class="border border-slate-600 p-1.5">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="border border-slate-600 p-1.5">[SKU-ONT-GPON4] Modem ONT</td>
+                                            <td class="border border-slate-600 p-1.5 text-center">28 / 40</td>
+                                            <td class="border border-slate-600 p-1.5 text-center">2.3 hr</td>
+                                            <td class="border border-slate-600 p-1.5 text-center">[KRITIS]</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border border-slate-600 p-1.5">[SKU-KWH-1P] Smart KWh Meter</td>
+                                            <td class="border border-slate-600 p-1.5 text-center">24 / 35</td>
+                                            <td class="border border-slate-600 p-1.5 text-center">2.7 hr</td>
+                                            <td class="border border-slate-600 p-1.5 text-center">[KRITIS]</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="wf-box p-3 space-y-2">
+                                <div class="font-bold">Draf PO Menunggu Otorisasi</div>
+                                <div class="wf-dashed p-2 text-[11px] space-y-1">
+                                    <div class="font-mono font-bold">PO-20261105-0109</div>
+                                    <div>Divisi Produksi Broadband</div>
+                                    <div class="border border-slate-800 bg-slate-800 py-1 text-center font-bold text-white">[ 1-Klik Approve ]</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- WIREFRAME 3: PENERIMAAN BARANG PRODUKSI (INBOUND)         -->
+        <!-- ========================================================= -->
+        <section x-show="tab === 'all' || tab === 'inbound'" class="space-y-2">
+            <div class="wf-mono text-xs font-bold uppercase tracking-wider text-slate-600">Gambar Wireframe 3 — Halaman Penerimaan Barang Produksi / Inbound (Menyimpan Barang Jadi)</div>
+            <div class="wf-box overflow-hidden rounded-lg bg-white p-6 space-y-4 text-xs shadow-sm">
+                <div class="wf-box flex items-center justify-between bg-slate-100 p-4">
+                    <div>
+                        <div class="text-base font-bold">Judul Halaman: Penerimaan Barang Produksi (Inbound Staging Area)</div>
+                        <div class="text-slate-600">Pendaftaran batch barang jadi yang turun dari area produksi ke database gudang</div>
+                    </div>
+                    <div class="wf-box px-3 py-2 font-bold">[ + Tambah Batch Produksi ]</div>
+                </div>
+
+                <!-- Form Scan Barcode -->
+                <div class="wf-box p-4 space-y-3">
+                    <div class="font-bold">Area Pemindaian Barcode Palet / Pencarian SKU &amp; Batch ID Manual</div>
+                    <div class="flex gap-3">
+                        <div class="wf-dashed wf-mono flex-1 px-4 py-2.5 text-slate-600">[ Input Barcode Scanner / Ketik Nomor SKU atau Batch ID: 8997001261101 ]</div>
+                        <div class="border-2 border-slate-900 bg-slate-800 px-5 py-2.5 font-bold text-white">[ TOMBOL: PINDAI / CARI BATCH ]</div>
+                    </div>
+
+                    <!-- Hasil Verifikasi Barcode & Error Box -->
+                    <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+                        <div class="wf-dashed p-3 space-y-1">
+                            <div class="font-bold">[Kondisi Normal: Barcode Dikenali]</div>
+                            <div>Nama: Modem ONT GPON | SKU: SKU-ONT-GPON4 | Qty: +120 unit</div>
+                            <div class="mt-2 inline-block border-2 border-slate-900 bg-slate-800 px-3 py-1 font-bold text-white">[ TOMBOL: TERIMA BARANG ]</div>
+                        </div>
+                        <div class="wf-dashed p-3 space-y-1">
+                            <div class="font-bold">[Kondisi Pengecualian: Barang Tidak Terdaftar]</div>
+                            <div class="wf-mono text-[11px]">[ Alert Error: "Data produksi tidak ditemukan, barang belum diregistrasi oleh tim produksi" ]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabel Daftar Batch Selesai Packing -->
+                <div class="wf-box p-4">
+                    <div class="font-bold mb-2">Tabel Daftar Batch Produksi Berstatus "Selesai Packing"</div>
+                    <table class="w-full border border-slate-700">
+                        <thead class="bg-slate-200">
+                            <tr>
+                                <th class="border border-slate-700 p-2 text-left">Batch ID &amp; Barcode</th>
+                                <th class="border border-slate-700 p-2 text-left">Nama Barang Jadi (SKU)</th>
+                                <th class="border border-slate-700 p-2 text-left">Lini Produksi</th>
+                                <th class="border border-slate-700 p-2">Kuantitas</th>
+                                <th class="border border-slate-700 p-2">Status</th>
+                                <th class="border border-slate-700 p-2">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="border border-slate-700 p-2 font-mono">BATCH-PROD-2611-001<br>BC: 8997001261101</td>
+                                <td class="border border-slate-700 p-2">Modem ONT GPON (SKU-ONT-GPON4)</td>
+                                <td class="border border-slate-700 p-2">Lini Perakitan SMT-01</td>
+                                <td class="border border-slate-700 p-2 text-center font-mono">+120 unit</td>
+                                <td class="border border-slate-700 p-2 text-center">[Selesai Packing]</td>
+                                <td class="border border-slate-700 p-2 text-center">[Scan] [Terima Barang]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- WIREFRAME 4: ALOKASI LOKASI RAK / BIN (PUTAWAY)           -->
+        <!-- ========================================================= -->
+        <section x-show="tab === 'all' || tab === 'putaway'" class="space-y-2">
+            <div class="wf-mono text-xs font-bold uppercase tracking-wider text-slate-600">Gambar Wireframe 4 — Halaman Alokasi Penyimpanan Rak/Bin (Putaway)</div>
+            <div class="wf-box overflow-hidden rounded-lg bg-white p-6 space-y-4 text-xs shadow-sm">
+                <div class="wf-box bg-slate-100 p-4">
+                    <div class="text-base font-bold">Judul Halaman: Alokasi Lokasi Penyimpanan Rak / Bin (Putaway)</div>
+                    <div class="text-slate-600">Pemetaan koordinat lokasi barang (Lorong, Rak, Tingkat) &amp; validasi kapasitas rak</div>
+                </div>
+
+                <!-- Grid Peta Kapasitas Rak -->
+                <div class="wf-box p-4 space-y-2">
+                    <div class="font-bold">Grid Peta Koordinat &amp; Kapasitas Rak Penyimpanan</div>
+                    <div class="grid grid-cols-4 gap-3">
+                        <div class="wf-dashed p-3">
+                            <div class="flex justify-between font-mono font-bold"><span>RAK-A01-L1</span><span>[Sisa 260]</span></div>
+                            <div class="text-[11px]">Lorong A • Tingkat 1</div>
+                            <div class="mt-2 h-2 border border-slate-700 bg-slate-300"><div class="h-full w-1/2 bg-slate-700"></div></div>
+                            <div class="mt-1 font-mono text-[10px]">Terisi: 340 / 600 (57%)</div>
+                        </div>
+                        <div class="wf-dashed p-3">
+                            <div class="flex justify-between font-mono font-bold"><span>RAK-A01-L2</span><span>[PENUH 100%]</span></div>
+                            <div class="text-[11px]">Lorong A • Tingkat 2</div>
+                            <div class="mt-2 h-2 border border-slate-700 bg-slate-800"></div>
+                            <div class="mt-1 font-mono text-[10px]">Terisi: 500 / 500 (100%)</div>
+                        </div>
+                        <div class="wf-dashed p-3">
+                            <div class="flex justify-between font-mono font-bold"><span>RAK-B01-L1</span><span>[Sisa 380]</span></div>
+                            <div class="text-[11px]">Lorong B • Tingkat 1</div>
+                            <div class="mt-2 h-2 border border-slate-700 bg-slate-300"><div class="h-full w-1/3 bg-slate-700"></div></div>
+                            <div class="mt-1 font-mono text-[10px]">Terisi: 220 / 600 (37%)</div>
+                        </div>
+                        <div class="wf-dashed p-3">
+                            <div class="flex justify-between font-mono font-bold"><span>RAK-C01-L1</span><span>[Sisa 260]</span></div>
+                            <div class="text-[11px]">Lorong C • Tingkat 1</div>
+                            <div class="mt-2 h-2 border border-slate-700 bg-slate-300"><div class="h-full w-1/3 bg-slate-700"></div></div>
+                            <div class="mt-1 font-mono text-[10px]">Terisi: 140 / 400 (35%)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Putaway & Rekomendasi Rak Pintar -->
+                <div class="wf-box p-4 space-y-3">
+                    <div class="font-bold">Antrean Barang di Staging Area (Menunggu Alokasi Rak)</div>
+                    <div class="wf-dashed p-3 space-y-2">
+                        <div class="flex justify-between">
+                            <div><strong>BATCH-PROD-2611-004</strong> — Optical Distribution Point 16 Core (60 unit)</div>
+                            <span class="wf-mono">[Status Lokasi: Staging Area]</span>
+                        </div>
+                        <div class="wf-box bg-slate-100 px-3 py-1.5">
+                            <strong>[Fitur Pintar — Rekomendasi Rak Otomatis]:</strong> Rak Kosong Terdekat &rarr; <span class="font-mono font-bold">RAK-A01-L1</span> (Sisa Kapasitas 260 unit)
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 pt-1">
+                            <div class="wf-box p-2 font-mono">[ 1. Scan Barcode Barang: 8997001261104 ]</div>
+                            <div class="wf-box p-2 font-mono">[ 2. Scan/Pilih Barcode Rak: RAK-A01-L1 ▼ ]</div>
+                            <div class="border-2 border-slate-900 bg-slate-800 p-2 text-center font-bold text-white">[ TOMBOL: KONFIRMASI LOKASI ]</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- WIREFRAME 5: PENGELUARAN BARANG / PICKING (OUTBOUND)      -->
+        <!-- ========================================================= -->
+        <section x-show="tab === 'all' || tab === 'outbound'" class="space-y-2">
+            <div class="wf-mono text-xs font-bold uppercase tracking-wider text-slate-600">Gambar Wireframe 5 — Halaman Pengeluaran Barang / Outbound Picking List</div>
+            <div class="wf-box overflow-hidden rounded-lg bg-white p-6 space-y-4 text-xs shadow-sm">
+                <div class="wf-box flex items-center justify-between bg-slate-100 p-4">
+                    <div>
+                        <div class="text-base font-bold">Judul Halaman: Pengeluaran Barang / Picking List (Outbound)</div>
+                        <div class="text-slate-600">Instruksi pengambilan barang dari dokumen Surat Jalan/DO beserta petunjuk koordinat rak</div>
+                    </div>
+                    <div class="wf-box px-3 py-2 font-bold">[ + Terbitkan Surat Jalan Baru ]</div>
+                </div>
+
+                <!-- Card Tugas Picking List -->
+                <div class="wf-box p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="wf-box px-2 py-0.5 font-mono font-bold">SJ-OUT-202611-001</span>
+                            <span class="ml-2 font-bold">Tujuan: Distribusi Jaringan Akses Regional</span>
+                        </div>
+                        <div class="wf-box bg-slate-100 px-3 py-1 font-mono font-bold">
+                            [ Petunjuk Lokasi Rak: RAK-A01-L1 • Lorong A • Tingkat 1 ]
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="text-sm font-bold">Optical Distribution Point (ODP) Solid 16 Core</div>
+                        <div class="text-slate-600">Target SKU Wajib Pindai: <strong class="font-mono">SKU-ODP-16C</strong> | Kuantitas DO: <strong>20 unit</strong> | Stok Sistem: <strong>68 unit</strong></div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="wf-dashed p-2 font-mono">[ 1. Scan Barcode SKU Diambil: SKU-ODP-16C ]</div>
+                        <div class="wf-dashed p-2 font-mono">[ 2. Input Kuantitas Ditarik: 20 ]</div>
+                        <div class="border-2 border-slate-900 bg-slate-800 p-2 text-center font-bold text-white">[ TOMBOL: SELESAIKAN PENGAMBILAN ]</div>
+                    </div>
+
+                    <!-- Baris Simulasi Error & Lapor Selisih Stok -->
+                    <div class="grid grid-cols-1 gap-3 pt-2 md:grid-cols-2">
+                        <div class="wf-dashed p-2.5">
+                            <div class="font-bold">[Peringatan Jika Salah Scan SKU]:</div>
+                            <div class="wf-mono text-[11px]">"Barang yang dipindai tidak sesuai dengan Picking List. Periksa kembali nomor SKU"</div>
+                        </div>
+                        <div class="wf-dashed flex items-center justify-between p-2.5">
+                            <div>
+                                <div class="font-bold">[Kondisi Stok Fisik di Rak Kurang / Hilang]:</div>
+                                <div class="text-[11px]">Tunda pengiriman &amp; kirim notifikasi investigasi ke Supervisor</div>
+                            </div>
+                            <div class="wf-box px-3 py-1.5 font-bold">[ Lapor Selisih Stok ]</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</body>
+</html>
